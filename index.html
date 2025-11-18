@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gizi Cerdas Balita 0-60 Bulan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>👶 Gizi Cerdas Balita</h1>
+        <nav>
+            <a href="#home">🏡 Home</a>
+            <a href="#kalkulator">🧮 Kalkulator Gizi</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="layout-section home-layout">
+            <div class="content-box">
+                <h2 class="cute-font">SELAMAT DATANG DI WEBSITE PERHITUNGAN STATUS GIZI BALITA UMUR 0-60 BULAN</h2>
+                <p>Website ini dirancang untuk membantu **Tenaga Kesehatan, Guru,** dan **Orang Tua** dalam memantau status gizi balita menggunakan standar **IMT/U** (Indeks Massa Tubuh menurut Usia) berdasarkan Peraturan Menteri Kesehatan (Permenkes).</p>
+                <p>Cek status gizi si kecil sekarang juga di bagian Kalkulator Gizi!</p>
+            </div>
+            <div class="image-container">
+                <img src="https://via.placeholder.com/300x300/FFA07A/FFFFFF?text=Balita+Ceria" alt="Gambar Balita Lucu Ceria">
+            </div>
+        </section>
+
+        <section id="kalkulator" class="layout-section calculator-layout">
+            <h2>🧮 Kalkulator Status Gizi Balita (IMT/U)</h2>
+            <p class="desc">Masukkan data antropometri balita Anda (umur 0-60 bulan) untuk mengetahui status gizinya.</p>
+
+            <div class="kalkulator-form-container">
+                <div class="input-group">
+                    <label for="usia">Usia (Bulan):</label>
+                    <input type="number" id="usia" min="0" max="60" placeholder="0-60" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="jk">Jenis Kelamin:</label>
+                    <select id="jk" required>
+                        <option value="">Pilih Jenis Kelamin</option>
+                        <option value="L">Laki-laki</option>
+                        <option value="P">Perempuan</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="bb">Berat Badan (Kg):</label>
+                    <input type="number" id="bb" step="0.1" min="0" placeholder="cth: 12.5" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="tb">Tinggi Badan (Cm):</label>
+                    <input type="number" id="tb" step="0.1" min="0" placeholder="cth: 90.5" required>
+                </div>
+
+                <button onclick="hitungStatusGizi()">CEK STATUS GIZI</button>
+            </div>
+            
+            <div id="hasil-gizi" class="hasil-gizi-box">
+                <h3>Hasil Status Gizi:</h3>
+                <p id="imt-val">IMT: -</p>
+                <p id="zscore-val">Z-score IMT/U: -</p>
+                <div id="kategori-hasil" class="kategori-result">Status Gizi: **Hasil Akan Muncul di Sini**</div>
+                
+                <div class="keterangan-gizi">
+                    <h4>Kategori Status Gizi Berdasarkan Z-score Permenkes:</h4>
+                    <table>
+                        <thead>
+                            <tr><th>Kategori Status Gizi</th><th>Ambang Batas ($Z$-score)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="cat-buruk">Gizi Buruk</td><td>$<-3$ SD</td></tr>
+                            <tr><td class="cat-kurang">Gizi Kurang</td><td>$\ge -3$ SD s/d $<-2$ SD</td></tr>
+                            <tr><td class="cat-baik">Gizi Baik</td><td>$\ge -2$ SD s/d $+1$ SD</td></tr>
+                            <tr><td class="cat-risiko">Berisiko Gizi Lebih</td><td>$> +1$ SD s/d $+2$ SD</td></tr>
+                            <tr><td class="cat-lebih">Gizi Lebih</td><td>$> +2$ SD s/d $+3$ SD</td></tr>
+                            <tr><td class="cat-obesitas">Obesitas</td><td>$> +3$ SD</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Gizi Cerdas Balita. Standar Gizi Berdasarkan Permenkes.</p>
+    </footer>
+
+    <script>
+        function hitungStatusGizi() {
+            // Placeholder: Dalam implementasi nyata, fungsi ini akan menghitung IMT/U dan $Z$-score
+            // berdasarkan data standar WHO/Permenkes.
+            const usia = document.getElementById('usia').value;
+            const jk = document.getElementById('jk').value;
+            const bb = document.getElementById('bb').value;
+            const tb = document.getElementById('tb').value;
+
+            if (!usia || !jk || !bb || !tb) {
+                alert("Mohon isi semua kolom data!");
+                return;
+            }
+
+            // --- Logika perhitungan $Z$-score akan diletakkan di sini ---
+            
+            // Contoh output (mockup):
+            const imt = bb / ((tb / 100) * (tb / 100)); // Rumus IMT
+            const zScoreMock = -1.5; // Contoh nilai $Z$-score
+
+            let status = "";
+            let statusColor = "";
+
+            if (zScoreMock < -3) {
+                status = "Gizi Buruk";
+                statusColor = "var(--color-buruk)";
+            } else if (zScoreMock >= -3 && zScoreMock < -2) {
+                status = "Gizi Kurang";
+                statusColor = "var(--color-kurang)";
+            } else if (zScoreMock >= -2 && zScoreMock <= 1) {
+                status = "Gizi Baik";
+                statusColor = "var(--color-baik)";
+            } else if (zScoreMock > 1 && zScoreMock <= 2) {
+                status = "Berisiko Gizi Lebih";
+                statusColor = "var(--color-risiko)";
+            } else if (zScoreMock > 2 && zScoreMock <= 3) {
+                status = "Gizi Lebih";
+                statusColor = "var(--color-lebih)";
+            } else if (zScoreMock > 3) {
+                status = "Obesitas";
+                statusColor = "var(--color-obesitas)";
+            }
+
+            // Menampilkan hasil
+            document.getElementById('imt-val').textContent = `IMT: ${imt.toFixed(2)}`;
+            document.getElementById('zscore-val').textContent = `Z-score IMT/U: ${zScoreMock.toFixed(1)} SD`;
+            const kategoriHasil = document.getElementById('kategori-hasil');
+            kategoriHasil.textContent = `Status Gizi: ${status}`;
+            kategoriHasil.style.backgroundColor = statusColor;
+            kategoriHasil.style.color = "white";
+        }
+
+        // Fungsi navigasi sederhana
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
